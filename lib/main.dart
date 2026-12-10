@@ -660,6 +660,8 @@ class _PPrincipalState extends State<PPrincipal> {
   //Variable que almacena la selección del usuario tomada de los radio buttons.
   String? _seleccionAlcaldia;
 
+  int i = 0;
+
   //Lista de tipo de lugar. Se carga desde el principio.
   final List<String> _tipoLugar = [
     "Bar",
@@ -1383,7 +1385,7 @@ class _PPrincipalState extends State<PPrincipal> {
                           return ChoiceChip(
                             label: Text(tipo),
                             selected: _seleccionTipo == tipo,
-                            selectedColor: _colorTerciario,
+                            selectedColor: _colorPrincipal,
                             backgroundColor: Colors.white70,
                             onSelected: (seleccionado) {
                               setInnerState(() {
@@ -1403,44 +1405,25 @@ class _PPrincipalState extends State<PPrincipal> {
                               color: Colors.black,
                               decoration: TextDecoration.none)),
                       Container(
-                        margin: EdgeInsets.fromLTRB(0, 0, 80, 0),
-                        child: DropdownButtonFormField<String>(
-                          initialValue: _seleccionAlcaldia,
-                          items: _listaAlcaldias.map((String alcaldias) {
-                            return DropdownMenuItem(
-                              value: alcaldias,
-                              child: Text(
-                                alcaldias,
-                                style: TextStyle(
-                                    color: Colors.black, fontSize: 16),
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (nuevoValor) {
-                            setInnerState(() {
-                              _seleccionAlcaldia = nuevoValor;
-                            });
-                          },
-                          decoration: InputDecoration(
-                            contentPadding: EdgeInsets.symmetric(horizontal: 8),
-                            hintText: "Selecciona una alcaldía",
-                            isDense: true,
-                            enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                    color: _colorSecundario, width: 4.0)),
-                            focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                    color: _colorSecundario, width: 4.0)),
-                          ),
-                          alignment: AlignmentDirectional.centerStart,
-                          menuMaxHeight: 200,
-                          isDense:
-                              true, //Menú desplegable con igual tamaño al botón.
-                          isExpanded: true, //El texto no empuja al botón.
-                          padding: EdgeInsets.all(4),
-                          dropdownColor: _colorPrincipal,
-                        ),
+                        child: DropdownMenu(
+                            label: Text(
+                                "Selecciona",
+                                style: TextStyle(color: Colors.black)
+                            ),
+                            menuHeight: 150,
+                            onSelected: (alcaldia){
+                              setInnerState(() {
+                                _seleccionAlcaldia = alcaldia;
+                              });
+                            },
+                            dropdownMenuEntries: <DropdownMenuEntry<String>>[
+                              for (String alcaldia in _listaAlcaldias)
+                                DropdownMenuEntry<String>(
+                                    value: alcaldia, label: alcaldia)
+                            ],
+                        )
                       ),
+
 
                       SizedBox(height: 8),
 
