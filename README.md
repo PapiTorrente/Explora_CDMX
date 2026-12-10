@@ -1,4 +1,6 @@
-# Proyecto "Explora CDMX"
+# Explora CDMX
+Software protegido por © 2026. Todos los derechos reservados.
+
 Este proyecto tiene como finalidad crear una aplicación móvil que almacene
 a manera de biblioteca una extensa colección de sitios para visitar que
 pueden ser desde parques hasta bares con temática, desde teatros hasta cines
