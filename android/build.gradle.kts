@@ -1,11 +1,14 @@
+plugins {
+    kotlin("jvm")
+}
 buildscript {
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath ("com.google.gms:google-services:4.5.0")
-        classpath ("com.android.tools.build:gradle:8.2.1")
+        classpath("com.google.gms:google-services:4.5.0")
+        classpath("com.android.tools.build:gradle:8.2.1")
     }
 }
 
@@ -30,6 +33,22 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
-tasks.register<Delete>("clean") {
-    delete(rootProject.layout.buildDirectory)
+val existingClean = tasks.findByName("clean")
+if (existingClean == null) {
+    tasks.register<Delete>("clean") {
+        delete(rootProject.layout.buildDirectory)
+    }
+} else {
+    tasks.named<Delete>("clean") {
+        delete(rootProject.layout.buildDirectory)
+    }
+}
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testImplementation(kotlin("test"))
+}
+kotlin {
+    jvmToolchain(8)
 }

@@ -12,6 +12,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 //Imports para la página principal
 import 'package:flutter/material.dart'; //Import para usar widgets y hacer interfaces
+import 'package:flutter/services.dart'; // Import para Edge-to-Edge
 import 'package:exploracdmx/notificaciones.dart';
 import 'pantallas/calendario.dart';
 import 'pantallas/usuario.dart';
@@ -24,6 +25,14 @@ import 'package:syncfusion_localizations/syncfusion_localizations.dart'; //Impor
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
+    ),
+  );
   await Notificacion.inicializar();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -854,7 +863,6 @@ class _PPrincipalState extends State<PPrincipal> {
 
                 SizedBox(height: 8),
 
-                // BOTONES (Se quedan fijos abajo)
                 //CONTENEDOR PARA EL ENLACE WEB
                 Container(
                   decoration: BoxDecoration(
@@ -1406,22 +1414,23 @@ class _PPrincipalState extends State<PPrincipal> {
                               decoration: TextDecoration.none)),
                       Container(
                         child: DropdownMenu(
-                            label: Text(
-                                "Selecciona",
-                                style: TextStyle(color: Colors.black)
-                            ),
-                            menuHeight: 150,
-                            onSelected: (alcaldia){
-                              setInnerState(() {
-                                _seleccionAlcaldia = alcaldia;
-                              });
-                            },
-                            dropdownMenuEntries: <DropdownMenuEntry<String>>[
-                              for (String alcaldia in _listaAlcaldias)
-                                DropdownMenuEntry<String>(
-                                    value: alcaldia, label: alcaldia)
-                            ],
-                        )
+                          label: Text(
+                              "Selecciona",
+                              style: TextStyle(color: Colors.white)
+                          ),
+                          width: double.infinity,
+                          menuHeight: 150,
+                          onSelected: (alcaldia){
+                            setInnerState(() {
+                              _seleccionAlcaldia = alcaldia;
+                            });
+                          },
+                          dropdownMenuEntries: <DropdownMenuEntry<String>>[
+                            for (String alcaldia in _listaAlcaldias)
+                              DropdownMenuEntry<String>(
+                                  value: alcaldia, label: alcaldia)
+                          ],
+                        ),
                       ),
 
 
@@ -1559,19 +1568,28 @@ class _PPrincipalState extends State<PPrincipal> {
               onPressed: _mostrarFiltrador,
               child: Icon(Icons.filter_alt))
           : null,
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _indiceMenu,
+      bottomNavigationBar: NavigationBar(
+        height: 60,
         backgroundColor: _colorGris,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.black38,
-        onTap: _itemPresionado,
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Inicio"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_month), label: "Calendario"),
-          BottomNavigationBarItem(icon: Icon(Icons.account_box), label: "Tú")
+        selectedIndex: _indiceMenu,
+        onDestinationSelected: _itemPresionado,
+        indicatorColor: _colorPrincipal,
+        indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        destinations: const <Widget>[
+          NavigationDestination(
+            icon: Icon(Icons.home),
+            label: 'Inicio',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.calendar_month),
+            label: 'Calendario',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.account_box),
+            label: 'Tú'
+          )
         ],
-      ),
+      )
     );
   }
 }
