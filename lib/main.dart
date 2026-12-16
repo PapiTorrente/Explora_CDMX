@@ -278,7 +278,9 @@ class _PInicioSesionState extends State<PInicioSesion> {
   void _mostrarSnackBar(String mensaje, {bool esError = true}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(mensaje, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        content: Text(mensaje,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         backgroundColor: esError ? Colors.redAccent : Colors.green,
       ),
     );
@@ -321,8 +323,8 @@ class _PInicioSesionState extends State<PInicioSesion> {
                     controller: _controladorContra,
                     obscureText: true,
                     decoration: InputDecoration(
-                        labelText: 'Contraseña',
-                        border: OutlineInputBorder(),
+                      labelText: 'Contraseña',
+                      border: OutlineInputBorder(),
                     ),
                   ),
                   SizedBox(height: 16),
@@ -471,7 +473,9 @@ class _PRegistroUsuarioState extends State<PRegistroUsuario> {
   void _mostrarSnackBar(String mensaje, {bool esError = true}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(mensaje, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        content: Text(mensaje,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         backgroundColor: esError ? Colors.redAccent : Colors.green,
       ),
     );
@@ -578,7 +582,9 @@ class _PRecuperacionCuentaState extends State<PRecuperacionCuenta> {
   void _mostrarSnackBar(String mensaje, {bool esError = true}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(mensaje, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        content: Text(mensaje,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         backgroundColor: esError ? Colors.redAccent : Colors.green,
       ),
     );
@@ -593,42 +599,40 @@ class _PRecuperacionCuentaState extends State<PRecuperacionCuenta> {
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 4,
               children: [
-                Column(children: [
-                  Text("Explora CDMX",
-                      style: TextStyle(fontSize: 38, fontWeight: FontWeight.bold)),
-                  Text("Recupera tu Cuenta",
-                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                ]),
+            Column(children: [
+              Text("Explora CDMX",
+                  style: TextStyle(fontSize: 38, fontWeight: FontWeight.bold)),
+              Text("Recupera tu Cuenta",
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            ]),
 
-                //CAMPOS PARA CORREO Y CONTRASEÑA
-                Container(
-                    padding: EdgeInsets.all(10),
-                    child: Column(children: [
-                      //CAMPO PARA CORREO
-                      TextField(
-                        controller: _controladorCorreo,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                            labelText: 'Correo Electrónico',
-                            border: OutlineInputBorder()),
-                      ),
-                    ]
-                  )
-                ),
+            //CAMPOS PARA CORREO Y CONTRASEÑA
+            Container(
+                padding: EdgeInsets.all(10),
+                child: Column(children: [
+                  //CAMPO PARA CORREO
+                  TextField(
+                    controller: _controladorCorreo,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                        labelText: 'Correo Electrónico',
+                        border: OutlineInputBorder()),
+                  ),
+                ])),
 
-                //BOTÓN DE REGISTRO
-                ElevatedButton(
-                  onPressed: _recuperarContrasenia,
-                  style: ElevatedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(vertical: 14, horizontal: 20),
-                      backgroundColor: _colorPrincipal_RCS,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      )),
-                  child: Text("Cambiar Contraseña",
-                      style: TextStyle(fontSize: 18, color: Colors.white)),
-                )
-              ])),
+            //BOTÓN DE REGISTRO
+            ElevatedButton(
+              onPressed: _recuperarContrasenia,
+              style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(vertical: 14, horizontal: 20),
+                  backgroundColor: _colorPrincipal_RCS,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  )),
+              child: Text("Cambiar Contraseña",
+                  style: TextStyle(fontSize: 18, color: Colors.white)),
+            )
+          ])),
     );
   }
 }
@@ -708,9 +712,6 @@ class _PPrincipalState extends State<PPrincipal> {
   //Lista global que guarda los resultados de las consultas al aplicar o no un filtro.
   List<QueryDocumentSnapshot> _resultadosLugares = [];
 
-  //Controlador de la animación de la página.
-  final PageController _controladorPagina = PageController(initialPage: 0);
-
   final TextEditingController _controladorMinutos = TextEditingController();
 
   int _minutosAntesEvento = 0;
@@ -727,34 +728,16 @@ class _PPrincipalState extends State<PPrincipal> {
 
   @override
   void dispose() {
-    _controladorPagina.dispose();
     super.dispose();
-  }
-
-  void _itemPresionado(int indice) {
-    setState(() {
-      //Establece el indice del menu con el indice proporcionado
-      _indiceMenu = indice;
-      //Anima el cambio de la pantalla
-      _controladorPagina.animateToPage(
-        indice,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    });
-  }
-
-  void _paginaCambiada(int indice) {
-    setState(() {
-      _indiceMenu = indice;
-    });
   }
 
   //ESQUELETO MOSTRAR MENSAJES
   void _mostrarSnackBar(String mensaje, {bool esError = true}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(mensaje, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        content: Text(mensaje,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         backgroundColor: esError ? Colors.redAccent : Colors.green,
       ),
     );
@@ -805,8 +788,7 @@ class _PPrincipalState extends State<PPrincipal> {
                     //DECORACIÓN DEL CONTENEDOR DE LA IMAGEN EN LA TARJETA
                     //GRANDE
                     decoration: BoxDecoration(
-                        border:
-                            Border.all(width: 6, color: _colorSecundario),
+                        border: Border.all(width: 6, color: _colorSecundario),
                         borderRadius: BorderRadius.circular(2)),
 
                     //IMAGEN DE LA TARJETA GRANDE
@@ -999,8 +981,7 @@ class _PPrincipalState extends State<PPrincipal> {
                         fontSize: 32,
                         color: Colors.black,
                         decoration: TextDecoration.none,
-                        fontWeight: FontWeight.bold)
-                ),
+                        fontWeight: FontWeight.bold)),
 
                 //Subtítulo
                 Text("Elige Día y Hora:",
@@ -1009,8 +990,7 @@ class _PPrincipalState extends State<PPrincipal> {
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
-                        decoration: TextDecoration.none)
-                ),
+                        decoration: TextDecoration.none)),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -1040,8 +1020,7 @@ class _PPrincipalState extends State<PPrincipal> {
                   decoration: BoxDecoration(
                       color: _colorPrincipal,
                       borderRadius: BorderRadius.circular(8),
-                      border:
-                          Border.all(width: 8, color: _colorSecundario)),
+                      border: Border.all(width: 8, color: _colorSecundario)),
                   child: ColorPicker(
                     borderRadius: 4,
                     spacing: 4,
@@ -1082,8 +1061,7 @@ class _PPrincipalState extends State<PPrincipal> {
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
-                        decoration: TextDecoration.none)
-                ),
+                        decoration: TextDecoration.none)),
 
                 SizedBox(height: 8),
 
@@ -1373,8 +1351,7 @@ class _PPrincipalState extends State<PPrincipal> {
                                 fontSize: 32,
                                 color: Colors.black,
                                 decoration: TextDecoration.none,
-                                fontWeight: FontWeight.bold)
-                        ),
+                                fontWeight: FontWeight.bold)),
                       ),
 
                       //Subtítulo
@@ -1384,8 +1361,7 @@ class _PPrincipalState extends State<PPrincipal> {
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
                               color: Colors.black,
-                              decoration: TextDecoration.none)
-                      ),
+                              decoration: TextDecoration.none)),
                       Wrap(
                         spacing: 4.0,
                         runSpacing: 1.0,
@@ -1414,13 +1390,11 @@ class _PPrincipalState extends State<PPrincipal> {
                               decoration: TextDecoration.none)),
                       Container(
                         child: DropdownMenu(
-                          label: Text(
-                              "Selecciona",
-                              style: TextStyle(color: Colors.white)
-                          ),
+                          label: Text("Selecciona",
+                              style: TextStyle(color: Colors.white)),
                           width: double.infinity,
                           menuHeight: 150,
-                          onSelected: (alcaldia){
+                          onSelected: (alcaldia) {
                             setInnerState(() {
                               _seleccionAlcaldia = alcaldia;
                             });
@@ -1433,7 +1407,6 @@ class _PPrincipalState extends State<PPrincipal> {
                         ),
                       ),
 
-
                       SizedBox(height: 8),
 
                       Row(
@@ -1444,7 +1417,7 @@ class _PPrincipalState extends State<PPrincipal> {
                                 backgroundColor: _colorSecundario,
                                 foregroundColor: Colors.white,
                                 textStyle:
-                                TextStyle(fontWeight: FontWeight.bold),
+                                    TextStyle(fontWeight: FontWeight.bold),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(4),
                                 )),
@@ -1454,7 +1427,8 @@ class _PPrincipalState extends State<PPrincipal> {
                                 _seleccionAlcaldia = null;
                               });
                               _limpiarFiltro();
-                              _mostrarSnackBar("¡Filtros Retirados!", esError: false);
+                              _mostrarSnackBar("¡Filtros Retirados!",
+                                  esError: false);
                             },
                             child: Text("Limpiar Filtro"),
                           ),
@@ -1470,7 +1444,8 @@ class _PPrincipalState extends State<PPrincipal> {
                             onPressed: () {
                               _aplicarFiltros(
                                   _seleccionTipo, _seleccionAlcaldia);
-                              _mostrarSnackBar("¡Filtros Aplicados!", esError: false);
+                              _mostrarSnackBar("¡Filtros Aplicados!",
+                                  esError: false);
                               Navigator.pop(context);
                             },
                             child: Text("Filtrar"),
@@ -1526,70 +1501,70 @@ class _PPrincipalState extends State<PPrincipal> {
     });
   }
 
+  List<Widget> get _paginas => [
+        ListView(
+          // Código para la pantalla principal.
+          children: [
+            Container(
+                padding: EdgeInsets.only(top: 18),
+                child: Column(children: [
+                  Text("¡Hola!",
+                      style:
+                          TextStyle(fontSize: 50, fontWeight: FontWeight.bold)),
+                  Text("¿A dónde irás hoy?",
+                      style:
+                          TextStyle(fontSize: 28, fontWeight: FontWeight.bold))
+                ])),
+
+            /* CÓDIGO DE LA TARJETA QUE SE LLENA CON LOS ELEMENTOS DE 'datosFirebase' */
+            if (_resultadosLugares.isNotEmpty) ...[
+              for (var doc in _resultadosLugares) _tarjetaRosaInicio(doc),
+              _tarjetaRosaFinLista(),
+            ] else ...[
+              _tarjetaRosaListaVacia(),
+            ],
+          ],
+        ),
+        Calendario(key: _calendarioKey),
+        Usuario()
+      ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: PageView(
-        controller: _controladorPagina,
-        onPageChanged: _paginaCambiada,
-        children: [
-          ListView(
-            // Código para la pantalla principal.
-            children: [
-              Container(
-                  padding: EdgeInsets.only(top: 18),
-                  child: Column(children: [
-                    Text("¡Hola!",
-                        style: TextStyle(
-                            fontSize: 50, fontWeight: FontWeight.bold)),
-                    Text("¿A dónde irás hoy?",
-                        style: TextStyle(
-                            fontSize: 28, fontWeight: FontWeight.bold))
-                  ])),
-
-              /* CÓDIGO DE LA TARJETA QUE SE LLENA CON LOS ELEMENTOS DE 'datosFirebase' */
-              if (_resultadosLugares.isNotEmpty) ...[
-                for (var doc in _resultadosLugares) _tarjetaRosaInicio(doc),
-                _tarjetaRosaFinLista(),
-              ] else ...[
-                _tarjetaRosaListaVacia(),
-              ],
-            ],
-          ),
-          Calendario(key: _calendarioKey),
-          Usuario()
-        ],
-      ),
-      floatingActionButton: _indiceMenu == 0
-          ? FloatingActionButton(
-              tooltip: 'Filtrar',
-              mini: true,
-              backgroundColor: _colorGris,
-              onPressed: _mostrarFiltrador,
-              child: Icon(Icons.filter_alt))
-          : null,
-      bottomNavigationBar: NavigationBar(
-        height: 60,
-        backgroundColor: _colorGris,
-        selectedIndex: _indiceMenu,
-        onDestinationSelected: _itemPresionado,
-        indicatorColor: _colorPrincipal,
-        indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        destinations: const <Widget>[
-          NavigationDestination(
-            icon: Icon(Icons.home),
-            label: 'Inicio',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.calendar_month),
-            label: 'Calendario',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.account_box),
-            label: 'Tú'
-          )
-        ],
-      )
-    );
+        body: _paginas[_indiceMenu],
+        floatingActionButton: _indiceMenu == 0
+            ? FloatingActionButton(
+                tooltip: 'Filtrar',
+                mini: true,
+                backgroundColor: _colorGris,
+                onPressed: _mostrarFiltrador,
+                child: Icon(Icons.filter_alt))
+            : null,
+        bottomNavigationBar: NavigationBar(
+          height: 60,
+          backgroundColor: _colorGris,
+          selectedIndex: _indiceMenu,
+          onDestinationSelected: (int indice) {
+            setState(() {
+              //Establece el indice del menu con el indice proporcionado
+              _indiceMenu = indice;
+            });
+          },
+          indicatorColor: _colorPrincipal,
+          indicatorShape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          destinations: const <Widget>[
+            NavigationDestination(
+              icon: Icon(Icons.home),
+              label: 'Inicio',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.calendar_month),
+              label: 'Calendario',
+            ),
+            NavigationDestination(icon: Icon(Icons.account_box), label: 'Tú')
+          ],
+        ));
   }
 }
