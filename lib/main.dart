@@ -1515,7 +1515,6 @@ class _PPrincipalState extends State<PPrincipal> {
                       style:
                           TextStyle(fontSize: 28, fontWeight: FontWeight.bold))
                 ])),
-
             /* CÓDIGO DE LA TARJETA QUE SE LLENA CON LOS ELEMENTOS DE 'datosFirebase' */
             if (_resultadosLugares.isNotEmpty) ...[
               for (var doc in _resultadosLugares) _tarjetaRosaInicio(doc),
@@ -1554,6 +1553,7 @@ class _PPrincipalState extends State<PPrincipal> {
           indicatorColor: _colorPrincipal,
           indicatorShape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
           destinations: const <Widget>[
             NavigationDestination(
               icon: Icon(Icons.home),
